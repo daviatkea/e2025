@@ -1,0 +1,80 @@
+---
+import Section from "../layouts/Section.astro";
+import ArticleCard from "./ArticleCard.astro";
+import Headline from "./Headline.astro";
+---
+
+<section>
+  <Headline title="Nyheder" subtitle="Seneste nyt" />
+  <div class="articles">
+    <ArticleCard
+      title="What can’t I miss in BERLIN as a CREATIVE first-timer?"
+      tag="Unmissable free gems"
+      img="image"
+      featured={true}
+    />
+    <div>
+      <ArticleCard
+        title="What can’t I miss in BERLIN as a CREATIVE first-timer?"
+        tag="Local CRTV"
+        img="image"
+      />
+      <ArticleCard
+        title="What can’t I miss in BERLIN as a CREATIVE first-timer?"
+        tag="Local CRTV"
+        img="image"
+      />
+      <ArticleCard
+        title="What can’t I miss in BERLIN as a CREATIVE first-timer?"
+        tag="Local CRTV"
+        img="image"
+      />
+    </div>
+  </div>
+</section>
+
+<section data-theme="dark">
+  <Headline title="Nyheder" subtitle="Seneste nyt" />
+  <div class="articles">
+    <ArticleCard
+      title="What can’t I miss in BERLIN as a CREATIVE first-timer?"
+      tag="Unmissable free gems"
+      img="image"
+      featured={true}
+    />
+    <div>
+      <ArticleCard
+        title="What can’t I miss in BERLIN as a CREATIVE first-timer?"
+        tag="Local CRTV"
+        img="image"
+      />
+      <ArticleCard
+        title="What can’t I miss in BERLIN as a CREATIVE first-timer?"
+        tag="Local CRTV"
+        img="image"
+      />
+      <ArticleCard
+        title="What can’t I miss in BERLIN as a CREATIVE first-timer?"
+        tag="Local CRTV"
+        img="image"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .articles {
+    display: grid;
+    gap: 1rlh 1.5rlh;
+    @media (width > 640px) {
+      grid-template-columns: 1fr 2fr;
+      > :has(.featured) {
+        order: 2;
+      }
+    }
+    > :has(article) {
+      display: grid;
+      gap: 1rlh;
+    }
+  }
+</style>

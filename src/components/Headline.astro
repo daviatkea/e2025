@@ -1,0 +1,35 @@
+---
+const { title, subtitle } = Astro.props;
+---
+
+<header>
+  <p>{title}</p>
+  <hr />
+  <h2>{subtitle}</h2>
+</header>
+
+<style>
+  header {
+    display: grid;
+    gap: 0.5rlh;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  p {
+    font-size: 0.85rem;
+    letter-spacing: 0.1rem;
+    line-height: 1.1;
+    color: var(--color-body);
+  }
+  hr {
+    border: none;
+    border-top: 1px solid var(--hr-color);
+  }
+  h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-heading);
+  }
+</style>

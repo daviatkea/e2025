@@ -1,0 +1,60 @@
+---
+const { title, tag, img, featured } = Astro.props;
+
+const imPath = `/imgs/${img}.png`;
+---
+
+<div class="article-wrapper">
+  <article class={featured ? "featured" : ""}>
+    <img src={imPath} alt={title} />
+    <header>
+      <p class="tag">{tag}</p>
+      <h3>{title}</h3>
+    </header>
+  </article>
+</div>
+
+<style>
+  .article-wrapper {
+    container: article / inline-size;
+  }
+
+  .featured {
+    text-align: center;
+
+    h3 {
+      font-size: clamp(1rem, -0.25rem + 7cqi, 3.5rem);
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+  }
+
+  article {
+    display: grid;
+    gap: 0.5rlh;
+    align-content: start;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    text-decoration: underline;
+  }
+
+  h3 {
+    font-weight: 500;
+    font-size: clamp(1rem, 0.938rem + 0.25cqi, 1.125rem);
+  }
+
+  article:not(.featured) {
+    h3,
+    .tag {
+      display: inline;
+      vertical-align: middle;
+    }
+    .tag {
+      margin-inline-end: 1ch;
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import Headline from "../components/Headline.astro";
+
+const { title, subtitle, theme } = Astro.props;
+---
+
+<section data-theme={theme}>
+  <Headline title={title} subtitle={subtitle} />
+  <div class="articles">
+    <slot name="featured" />
+    <div>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .articles {
+    display: grid;
+    gap: 1rlh 1.5rlh;
+    @media (width > 640px) {
+      grid-template-columns: 1fr 2fr;
+      > :has(.featured) {
+        order: 2;
+      }
+    }
+    > :has(article) {
+      display: grid;
+      gap: 1rlh;
+    }
+  }
+</style>
